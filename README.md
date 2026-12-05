@@ -304,7 +304,7 @@ Run
 ```bash
 docker run -it --name helloo hello-docker
 # OR simply
-docker run -it hellow-docker sh
+docker run -it hello-docker sh
 # OR in T1
 docker run -it hello-docker sh
 # in T2, find name (blissful_mendeleev)
@@ -329,4 +329,22 @@ C /usr
 C /usr/src
 C /usr/src/app
 A /usr/src/app/additional.txt
+```
+
+save changes to a NEW image
+```bash
+docker commit blissful_mendeleev hello-docker-additional
+```
+NOTE - it's better to change the DockerFile, and NOT use docker diff docker commit commands
+Just a simple version-controlled Dockerfile
+
+<!-- Now in Dockerfile just add the `RUN touch additional.txt` (in this latest commit) -->
+Then rerun a build, with version 
+```bash
+docker build -t hello-docker:v2
+```
+
+We can build from different docker files
+```bash
+docker build -t tester -f Dockerfile.testing .
 ```
