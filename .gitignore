@@ -4,3 +4,6 @@
 
 # front 1_09
 *.log
+
+# react app playwright tests
+tests/playwright/*

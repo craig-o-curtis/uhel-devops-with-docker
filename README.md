@@ -420,8 +420,14 @@ NOTE 1_07 v1 vs v2
 - can also point to a single file for ex `-v "$(pwd)/material.md:/mydir/material.md"`
 
 
-# Review
+## Review
 - Start a container, give a name `docker run --name my-container ubuntu`
 - Stop `docker stop my-container`
 - restart `docker start my-container` 
 - restart interactively `docker start my-container -a`
+
+## 1_11 notes
+
+- `docker build . -t java-spring && docker run --rm -p 127.0.0.1:8080:8080 java-spring`
+- `--rm` removes container after it stops
+- `-t java-spring`  tags the image with the name `java-spring` 
