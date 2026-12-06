@@ -1,0 +1,5 @@
+FROM python:3.11
+ENTRYPOINT ["python3"]
+CMD ["--help"]
+
+# so starts up python, no args shows help, else can just run python with args

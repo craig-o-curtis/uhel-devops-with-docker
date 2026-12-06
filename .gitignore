@@ -1,0 +1,6 @@
+
+# from yt-dlp
+*.webm
+
+# front 1_09
+*.log

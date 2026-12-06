@@ -348,3 +348,80 @@ We can build from different docker files
 ```bash
 docker build -t tester -f Dockerfile.testing .
 ```
+
+
+## CH2_4 yt-dip
+
+- a program that downloads YouTube and Imgru videos
+- install [https://github.com/yt-dlp/yt-dlp/wiki/Installation](https://github.com/yt-dlp/yt-dlp/wiki/Installation)
+so on linux `curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp`
+- need curl, need python3, need ffmpeg
+
+example docker file
+
+```Dockerfile
+
+# Start
+FROM ubuntu:24.04
+
+WORKDIR /mydir
+
+# Installs - curl, yt-dlp, ffmpeg, and python3-pip
+RUN apt-get update && apt-get install -y curl ffmpeg python3
+# -L is for following redirects, -o is for output file
+RUN curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+
+# a+rx is for all users to have read and execute permissions
+RUN chmod a+rx /usr/local/bin/yt-dlp
+
+CMD ["/usr/local/bin/yt-dlp"]
+```
+
+build with `docker build -t yt-dlp .`
+run with `run yt-dlp`
+But then `docker run yt-dlp https://www.youtube.com/watch?v=uTZSILGTsk` fails
+
+Fix with using `ENTRYPOINT` instead of `CMD`, so `ENTRYPOINT ["/usr/local/bin/yt-dlp"]`
+
+test with `docker run yt-dlp https://www.youtube.com/watch?v=uTZSILGTskA`
+
+- the above is the exec form, but shell form can be used when using envvar like $MYSQL_PASSWORD etc
+
+Example table:
+| Dockerfile	| Resulting command |
+| ENTRYPOINT /bin/ping -c 3 | /bin/sh -c '/bin/ping -c 3' /bin/sh -c |
+| CMD localhost | localhost |
+| ENTRYPOINT ["/bin/ping","-c","3"] | /bin/ping -c 3 /bin/sh -c localhost |
+| CMD localhost | |
+| ENTRYPOINT /bin/ping -c 3 | /bin/sh -c '/bin/ping -c 3' localhost |
+| CMD ["localhost"] | |
+| ENTRYPOINT ["/bin/ping","-c","3"] | /bin/ping -c 3 localhost |
+| CMD ["localhost"]| |
+
+* Mostly we can ignore ENTRYPOINT when building images, only use CMD
+
+NOTE 1_07 v1 vs v2
+- V1 - start with `docker run -it curler`, then enter website
+- V2 - `docker run -it curler-v2` but pass arg so `docker run curler-v2 helsinki.fi`
+
+
+
+## Docker Volumes
+
+- Store to host machine
+- Outside container's ephemeral storage
+
+- can use `-v` option in ducker run for `volume`, to connect to host machine - a shared dir between host machine and container
+- volumes also for file sharing between containers
+- `docker run -v "$(pwd):/mydir" yt-dlp https://www.youtube.com/watch?v=saEpkcVi1d4`
+- or can use `mount` option
+- `docker run --mount type=bind,src=$(pwd),dst=/mydir yt-dlp https://www.youtube.com/watch?v=saEpkcVi1d4`
+
+- can also point to a single file for ex `-v "$(pwd)/material.md:/mydir/material.md"`
+
+
+# Review
+- Start a container, give a name `docker run --name my-container ubuntu`
+- Stop `docker stop my-container`
+- restart `docker start my-container` 
+- restart interactively `docker start my-container -a`
