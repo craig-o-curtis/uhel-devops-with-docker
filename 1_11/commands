@@ -1,0 +1,5 @@
+docker build . -t java-spring && docker run --rm -p 127.0.0.1:8080:8080 java-spring
+
+# docker build -t java-spring .
+# docker run --rm -p 8080:8080 java-spring
+# --rm flag removes container after it exits
