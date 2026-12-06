@@ -3,7 +3,7 @@ FROM ubuntu:20.04
 WORKDIR /app
 
 # Install curl, which the README uses to set up Node.js 16
-RUN apt-get update &&  apt-get install -y curl
+RUN apt-get update && apt-get install -y curl
 
 # Set up Node.js 16, then install Node.js
 RUN curl -sL https://deb.nodesource.com/setup_16.x | bash
