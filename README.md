@@ -431,3 +431,32 @@ NOTE 1_07 v1 vs v2
 - `docker build . -t java-spring && docker run --rm -p 127.0.0.1:8080:8080 java-spring`
 - `--rm` removes container after it stops
 - `-t java-spring`  tags the image with the name `java-spring` 
+
+
+
+## Publishing to Docker Hub
+
+### build image
+
+```bash
+docker build -t <image-name> .
+```
+
+### login
+
+```bash
+docker login
+```
+
+### publish
+
+```bash
+docker push <user-name>/<image-name>:latest
+```
+
+### subsequent updates
+```bash
+docker build -t <user-name>/<image-name>:1.1 -t <user-name>/<image-name>:latest .
+docker push <user-name>/<image-name>:1.1
+docker push <user-name>/<image-name>:latest
+```
