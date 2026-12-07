@@ -1,0 +1,5 @@
+docker build -t hello-docker .
+docker run --rm hello-docker
+
+docker tag hello-docker craigocurtis/hello-docker:latest
+docker push craigocurtis/hello-docker:latest
